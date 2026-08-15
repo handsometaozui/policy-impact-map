@@ -1,0 +1,48 @@
+# {{ elements.title }}
+
+**发文机关**：{{ elements.issuers | join("、") or "未注明" }}
+**发布日期**：{{ elements.publish_date or "未注明" }}
+**生效日期**：{{ elements.effective_date or "未注明" }}
+**到期日期**：{{ elements.expiry_date or "未注明" }}
+
+## 一、政策摘要
+
+{{ elements.summary or elements.title }}
+
+**政策工具**：{{ elements.policy_instruments | join("、") or "未注明" }}
+**适用对象**：{{ elements.target_objects | join("、") or "未注明" }}
+{% if elements.key_clauses %}
+
+**关键条款**：
+{% for clause in elements.key_clauses %}
+- {{ clause.period }}：{{ clause.action }}
+{% endfor %}
+{% endif %}
+
+## 二、核心影响传导
+{% for edge in graph.edges %}
+
+**{{ labels.get(edge.from_id, edge.from_id) }} → {{ labels.get(edge.to_id, edge.to_id) }}**（{{ edge.direction }} · {{ edge.magnitude }} · {{ edge.mechanism }}）
+{{ edge.rationale }}
+{% endfor %}
+
+## 三、产业链环节分析
+{% set industry_nodes = graph.nodes | selectattr("type", "equalto", "segment") | list %}
+{% for ind_node in industry_nodes %}
+
+### {{ ind_node.label }}
+{% set ind_edges = graph.edges | selectattr("to_id", "equalto", ind_node.id) | list %}
+{% for e in ind_edges %}
+- **{{ e.direction }}（{{ e.magnitude }}）** — {{ e.mechanism }}：{{ e.rationale }}
+{% endfor %}
+{% endfor %}
+
+## 四、重点企业清单
+{% set company_nodes = graph.nodes | selectattr("type", "equalto", "company") | list %}
+{% for com in company_nodes %}
+- **{{ com.label }}**{% if com.ticker %}（{{ com.ticker }}{% if com.sw_l2 %} · {{ com.sw_l2 }}{% endif %}）{% endif %}
+{% endfor %}
+
+## 五、风险提示
+
+本报告由 AI 自动生成，仅供参考，不构成投资建议。数据来源：政策原文 + 结构化知识图谱推理。

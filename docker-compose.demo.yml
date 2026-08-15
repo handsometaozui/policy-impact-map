@@ -1,0 +1,45 @@
+# Demo Day compose — production-like, no source mounts, auto-restart
+# Usage:
+#   docker compose -f docker-compose.demo.yml up --build -d
+#   docker compose -f docker-compose.demo.yml logs -f
+
+services:
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    image: policygraph-backend:demo
+    container_name: pg-backend
+    restart: unless-stopped
+    ports:
+      - "8000:8000"
+    env_file: ./backend/.env
+    volumes:
+      - pg_data:/app/data        # SQLite persists across restarts
+      - pg_logs:/app/logs
+    working_dir: /app
+    command: uvicorn app.main:app --host 0.0.0.0 --port 8000 --workers 2
+    healthcheck:
+      test: ["CMD", "python", "-c",
+             "import urllib.request; urllib.request.urlopen('http://localhost:8000/api/health')"]
+      interval: 15s
+      timeout: 5s
+      retries: 3
+      start_period: 10s
+
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+    image: policygraph-frontend:demo
+    container_name: pg-frontend
+    restart: unless-stopped
+    ports:
+      - "80:80"
+    depends_on:
+      backend:
+        condition: service_healthy
+
+volumes:
+  pg_data:
+  pg_logs:

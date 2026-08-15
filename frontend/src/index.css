@@ -1,0 +1,38 @@
+:root {
+  /* 三层次背景（由深到浅） */
+  --color-bg: #0b0e14;
+  --color-surface: #121722;
+  --color-surface-2: #1a2130;
+  --color-border: rgba(255, 255, 255, 0.10);
+
+  --color-text: #e8eaf0;
+  --color-text-muted: rgba(255, 255, 255, 0.5);
+
+  /* 主色：藏青蓝 */
+  --color-primary: #3d6fb4;
+  --color-primary-soft: rgba(61, 111, 180, 0.25);
+
+  /* 节点类型色 */
+  --color-policy: #ffc864;
+  --color-segment: #78b4ff;
+  --color-industry: #78b4ff; /* 兼容旧引用，等价 segment */
+
+  /* A 股习惯：利好红、利空绿 */
+  --color-bullish: #ff5b5c;
+  --color-bearish: #3ecf8e;
+  --color-neutral: #d4b84a;
+
+  /* 错误/告警（与涨跌语义无关，保持红色告警） */
+  --color-bad: #ff9090;
+  --color-good: #7fffa0;
+
+  font-family: "PingFang SC", "Microsoft YaHei", system-ui, sans-serif;
+}
+
+body {
+  background: var(--color-bg);
+  color: var(--color-text);
+  margin: 0;
+}
+
+* { box-sizing: border-box; }

@@ -1,0 +1,49 @@
+# Brainstorming / skill runtime data
+.superpowers/
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.venv/
+venv/
+env/
+.python-version
+
+# Node / frontend
+node_modules/
+dist/
+build/
+.vite/
+.turbo/
+*.log
+
+# Environment / secrets
+.env
+.env.local
+.env.*.local
+*.pem
+
+# IDE
+.idea/
+.vscode/
+*.swp
+.DS_Store
+
+# 内部工作文档，不进入公开仓库
+docs/
+/*.txt
+/*.docx
+/img.png
+.claude/
+
+# Project runtime
+data/*.db
+data/*.sqlite*
+logs/
+exports/
+*.docx.tmp

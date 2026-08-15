@@ -1,0 +1,38 @@
+{
+  "policy_id": "policy_2023_nev_tax",
+  "nodes": [
+    {"id": "pol:policy_2023_nev_tax", "type": "policy", "label": "新能源车购置税减免", "tier": 0},
+    {"id": "ind:nev_oem", "type": "industry", "label": "新能源整车", "tier": 1},
+    {"id": "ind:battery", "type": "industry", "label": "动力电池", "tier": 2},
+    {"id": "ind:lithium_mining", "type": "industry", "label": "上游锂矿", "tier": 3},
+    {"id": "com:byd", "type": "company", "label": "比亚迪", "tier": 1, "ticker": "002594.SZ"},
+    {"id": "com:catl", "type": "company", "label": "宁德时代", "tier": 2, "ticker": "300750.SZ"}
+  ],
+  "edges": [
+    {
+      "from": "pol:policy_2023_nev_tax",
+      "to": "ind:nev_oem",
+      "direction": "利好",
+      "magnitude": "强",
+      "mechanism": "需求拉动",
+      "rationale": "购置税减免降低终端购车成本约3–5%，预计2024年新能源汽车销量增长15–20%，整车厂直接受益，比亚迪、理想等主流车企订单有望显著提升。"
+    },
+    {
+      "from": "ind:nev_oem",
+      "to": "ind:battery",
+      "direction": "利好",
+      "magnitude": "强",
+      "mechanism": "订单传导",
+      "rationale": "整车销量上升直接带动动力电池订单，电池成本占整车约35–40%，宁德时代、国轩高科等电池厂商订单弹性显著，产能利用率有望进一步提升。"
+    },
+    {
+      "from": "ind:battery",
+      "to": "ind:lithium_mining",
+      "direction": "利好",
+      "magnitude": "中",
+      "mechanism": "原料需求",
+      "rationale": "电池产量扩张带动碳酸锂、氢氧化锂需求上升，赣锋锂业、天齐锂业受益，但受全球锂矿供应宽松影响，价格弹性有限，利好程度中等。"
+    }
+  ],
+  "warnings": []
+}
